@@ -1,0 +1,38 @@
+﻿@model StudentCrudApp.Models.Student
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+
+    <!-- Title -->
+    <div class="text-center mb-3">
+        <h2>Student Details</h2>
+        <hr style="height: 4px; background-color: #4D9B36; width: 200px; margin: 0 auto;">
+    </div>
+
+    <!-- Header Row -->
+    <div class="row bg-success text-white fw-bold py-2 rounded text-center" style="background-color: #4D9B36 !important;">
+        <div class="col-md-4">Name</div>
+        <div class="col-md-2">Age</div>
+        <div class="col-md-4">Email</div>
+        <div class="col-md-2">Action</div>
+    </div>
+
+    <!-- Data Row -->
+    <div class="row align-items-center text-center py-3 border rounded">
+        <div class="col-md-4">@Model.Name</div>
+        <div class="col-md-2">@Model.Age</div>
+        <div class="col-md-4">@Model.Email</div>
+        <div class="col-md-2">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="d-flex justify-content-end mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Student Table</a>
+    </div>
+
+</div>

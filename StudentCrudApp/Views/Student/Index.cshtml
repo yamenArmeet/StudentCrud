@@ -1,0 +1,42 @@
+﻿@model IEnumerable<StudentCrudApp.Models.Student>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="container mt-5">
+
+    <!-- Title -->
+    <div class="text-center">
+        <h1>Student Table</h1>
+        <hr style="height: 4px; background-color: #4D9B36; width: 100px; margin: 0 auto 20px auto;">
+    </div>
+
+    <!-- Create New Button -->
+    <div class="d-flex justify-content-end mb-3">
+        <a asp-action="Create" class="btn btn-success">Create New</a>
+    </div>
+
+    <!-- Header Row -->
+    <div class="row bg-success text-white fw-bold py-2 rounded text-center" style="background-color: #4D9B36 !important;">
+        <div class="col-4">Name</div>
+        <div class="col-2">Age</div>
+        <div class="col-4">Email</div>
+        <div class="col-2">Actions</div>
+    </div>
+
+    <!-- Data Rows -->
+    @foreach (var item in Model)
+    {
+        <div class="row align-items-center border-bottom py-2 text-center">
+            <div class="col-4">@item.Name</div>
+            <div class="col-2">@item.Age</div>
+            <div class="col-4">@item.Email</div>
+            <div class="col-2">
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary me-1">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info me-1">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+    }
+</div>

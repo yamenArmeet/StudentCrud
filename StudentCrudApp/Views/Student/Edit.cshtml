@@ -1,0 +1,66 @@
+﻿@model StudentCrudApp.Models.Student
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="container mt-5">
+
+    <!-- Title -->
+    <div class="text-center mb-3">
+        <h2>Edit Student</h2>
+        <hr style="height: 4px; background-color: #4D9B36; width: 180px; margin: 0 auto;">
+    </div>
+
+    <!-- Header Row -->
+    <div class="row bg-success text-white fw-bold py-2 rounded text-center" style="background-color: #4D9B36 !important;">
+        <div class="col-md-4">Name</div>
+        <div class="col-md-2">Age</div>
+        <div class="col-md-4">Email</div>
+        <div class="col-md-2">Action</div>
+    </div>
+
+    <!-- Edit Form Row -->
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger my-2"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row align-items-center text-center py-3 border rounded">
+
+            <!-- Name -->
+            <div class="col-md-4">
+                <input asp-for="Name" class="form-control" placeholder="Enter name" />
+                <span asp-validation-for="Name" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <!-- Age -->
+            <div class="col-md-2">
+                <input asp-for="Age" class="form-control" placeholder="Enter age" />
+                <span asp-validation-for="Age" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-4">
+                <input asp-for="Email" class="form-control" placeholder="Enter email" />
+                <span asp-validation-for="Email" class="text-danger small d-block mt-1"></span>
+            </div>
+
+            <!-- Save Button -->
+            <div class="col-md-2 text-center">
+                <button type="submit" class="btn btn-success">Save</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Back Button -->
+    <div class="d-flex justify-content-end mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Student Table</a>
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
